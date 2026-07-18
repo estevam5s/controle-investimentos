@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* === Controle de Investimentos — Design System === */
+    /* Base surfaces */
+    --background: 210 40% 4%;
+    --background-soft: 215 35% 7%;
+    --foreground: 210 40% 98%;
+    --card: 215 35% 8%;
+    --card-foreground: 210 40% 98%;
+    --popover: 215 40% 6%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Brand primary — emerald/gold premium */
+    --primary: 152 62% 45%;
+    --primary-foreground: 210 40% 4%;
+    --primary-soft: 152 50% 35%;
+    --primary-glow: 152 80% 55%;
+
+    /* Accent — refined gold */
+    --accent: 42 80% 60%;
+    --accent-foreground: 210 40% 4%;
+    --accent-soft: 38 60% 45%;
+
+    /* Secondary — muted teal */
+    --secondary: 190 45% 40%;
+    --secondary-foreground: 210 40% 98%;
+
+    /* Muted */
+    --muted: 215 25% 14%;
+    --muted-foreground: 215 18% 65%;
+
+    /* States */
+    --success: 152 62% 45%;
+    --warning: 38 92% 50%;
+    --error: 0 72% 55%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Borders & inputs */
+    --border: 215 25% 16%;
+    --input: 215 25% 18%;
+    --ring: 152 62% 45%;
+
+    /* Chart palette */
+    --chart-1: 152 62% 45%;
+    --chart-2: 42 80% 60%;
+    --chart-3: 190 55% 50%;
+    --chart-4: 262 60% 65%;
+    --chart-5: 0 70% 60%;
+
+    --radius: 0.75rem;
+
+    /* Glass */
+    --glass-bg: 215 35% 10% / 0.6;
+    --glass-border: 215 25% 20% / 0.5;
+
+    /* Shadows */
+    --shadow-soft: 0 4px 24px -4px hsl(210 60% 2% / 0.4);
+    --shadow-elevated: 0 24px 60px -12px hsl(210 80% 2% / 0.55);
+    --shadow-glow: 0 0 60px -8px hsl(152 62% 45% / 0.35);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv11", "cv02";
+    background-image:
+      radial-gradient(60rem 60rem at 80% -10%, hsl(152 60% 20% / 0.18), transparent 60%),
+      radial-gradient(50rem 50rem at 0% 10%, hsl(190 50% 20% / 0.12), transparent 55%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: hsl(var(--primary) / 0.3);
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer components {
+  .glass {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid hsl(var(--glass-border));
+  }
+  .glass-strong {
+    background: hsl(215 35% 8% / 0.85);
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    border: 1px solid hsl(215 25% 18% / 0.7);
+  }
+  .gradient-text {
+    background: linear-gradient(120deg, hsl(152 62% 55%), hsl(42 80% 65%) 60%, hsl(190 55% 55%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.4) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.4) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 75%);
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 75%);
+  }
+  .glow-ring {
+    box-shadow:
+      0 0 0 1px hsl(var(--primary) / 0.18),
+      0 0 40px -8px hsl(var(--primary) / 0.45),
+      var(--shadow-elevated);
+  }
+  .card-hover {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s, box-shadow 0.4s;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    border-color: hsl(var(--primary) / 0.4);
+    box-shadow: var(--shadow-glow);
+  }
+}
+
+@layer utilities {
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .perspective-2000 {
+    perspective: 2000px;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  .animate-float-slow {
+    animation: float 9s ease-in-out infinite;
+  }
+  .animate-shimmer {
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+  }
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(215 25% 18%);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary-soft));
+}
+
+/* Focus states for accessibility */
+:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
