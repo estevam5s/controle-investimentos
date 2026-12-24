@@ -1,0 +1,16 @@
+'use client';
+import { useMemo, useState } from 'react';
+import { useDados } from '@/componentes/dados';
+import { Tabela, Titulo } from '@/componentes/pecas';
+import { carteira, rebalancear, soma } from '@/lib/calculos';
+import { lerValor, num, pct, reais } from '@/lib/formato';
+function Alvo({ id, valor }: { id: string; valor: number | null }) { const { gravar } = useDados(); const [v, setV] = useState(valor == null ? '' : num(Number(valor))); const [ruim, setRuim] = useState(false);
+  async function sai() { const n = v.trim() ? lerValor(v) : null; if (n !== null && !(n >= 0 && n <= 100)) return setRuim(true); setRuim(false); if (n !== (valor == null ? null : Number(valor))) try { await gravar('inv_ativos', { alvo: n }, id); } catch { setRuim(true); } }
+  return <span className="inline-flex items-center gap-1.5"><input aria-label="Porcentagem desejada" inputMode="decimal" value={v} onChange={(e) => setV(e.target.value)} onBlur={sai} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} className={`campo numero !min-h-[36px] !w-[74px] text-right ${ruim ? '!border-ruim' : ''}`} />%</span>; }
+export default function P() {
+  const { ativos, ops, prov } = useDados(); const [ap, setAp] = useState(''); const [vender, setVender] = useState(false); const c = useMemo(() => carteira(ativos, ops, prov), [ativos, ops, prov]);
+  const aporte = Math.max(0, lerValor(ap) || 0), usa = c.todas.filter((l) => l.qtd > 0 || Number(l.alvo) > 0), r = rebalancear(usa, aporte, vender).sort((a, b) => b.meta - a.meta), tot = soma(usa.map((l) => Number(l.alvo || 0)));
+  return <><Titulo sub="Você escolhe a porcentagem de cada ativo e o sistema faz a conta. Ele não indica o que comprar ou vender.">Rebalancear</Titulo>
+    <div className="cartao mb-4 flex flex-wrap items-end gap-x-6 gap-y-4"><label className="text-[13px] text-apagado">Dinheiro novo<input inputMode="decimal" placeholder="0,00" value={ap} onChange={(e) => setAp(e.target.value)} className="campo mt-1.5 block !w-[170px]" /></label><label className="flex min-h-[42px] items-center gap-2.5 text-sm"><input type="checkbox" checked={vender} onChange={(e) => setVender(e.target.checked)} className="h-[18px] w-[18px] accent-[rgb(var(--marca))]" />Contar vendas também</label><p className={`ml-auto text-sm ${Math.abs(tot - 100) > 0.01 ? 'text-ruim' : 'text-bom'}`}>As porcentagens somam {pct(tot)}{Math.abs(tot - 100) > 0.01 ? '. Ajuste até dar 100%.' : ''}</p></div>
+    <Tabela linhas={r} vazio="Registre uma compra ou cadastre um ativo para começar." colunas={[{ nome: 'Ativo', ver: (l) => l.codigo }, { nome: 'Vale hoje', num: true, ver: (l) => reais(l.valor) }, { nome: 'Peso hoje', num: true, ver: (l) => pct(c.valor ? (l.valor / c.valor) * 100 : 0) }, { nome: 'Peso desejado', num: true, ver: (l) => <Alvo id={l.id} valor={l.alvo} /> }, { nome: 'Diferença', num: true, ver: (l) => Math.abs(tot - 100) > 0.01 ? '' : Math.abs(l.mover) < 0.01 ? <span className="text-apagado">{!vender && !aporte ? 'sem dinheiro novo' : 'nada a fazer'}</span> : <span className={l.mover < 0 ? 'text-ruim' : 'text-bom'}>{l.mover > 0 ? 'mais ' : 'menos '}{reais(Math.abs(l.mover))}{l.precoAtual > 0 && <span className="block text-[11px] text-apagado">cerca de {num(Math.abs(l.mover) / l.precoAtual, l.precoAtual > 5000 ? 6 : 1)} un.</span>}</span> }]} /></>;
+}
