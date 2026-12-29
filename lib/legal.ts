@@ -84,6 +84,7 @@ export const LEGAL: DocLegal[] = [
         ],
         l: [
           "Contato: nome, e-mail, mensagem e IP de quem envia o formulário, este último para barrar envios repetidos.",
+          "Conversa do chat: o que você escrever, os arquivos que mandar e o e-mail, se você deixar, para responder e retomar o assunto.",
           "Registro técnico do servidor: IP, horário e endereço pedido, para segurança e para resolver defeitos."
         ]
       },
@@ -101,7 +102,7 @@ export const LEGAL: DocLegal[] = [
         ],
         l: [
           "Vercel, Estados Unidos: hospeda as páginas e as rotas do sistema e registra os pedidos recebidos.",
-          "Contabo, empresa da Alemanha: servidor contratado pelo responsável, onde ficam o banco de dados e os logins.",
+          "Contabo, empresa da Alemanha: servidor contratado pelo responsável, onde ficam o banco de dados, os logins e o atendimento pelo chat (Chatwoot).",
           "Yahoo Finance, Coinbase e Banco Central: informam preços e taxas. Recebem só o código do ativo, nunca quem pediu."
         ]
       },
@@ -162,6 +163,7 @@ export const LEGAL: DocLegal[] = [
         ],
         l: [
           "Sessão do login, guardada no navegador até você sair.",
+          "Código da conversa do chat, só se você abrir o chat.",
           "Tema e menu recolhido."
         ]
       },
@@ -206,7 +208,7 @@ export const LEGAL: DocLegal[] = [
         h: "4. Fornecedores que tratam dados",
         l: [
           "Vercel, Estados Unidos: hospeda as páginas e as rotas do sistema e registra os pedidos recebidos.",
-          "Contabo, empresa da Alemanha: servidor contratado pelo responsável, onde ficam o banco de dados e os logins.",
+          "Contabo, empresa da Alemanha: servidor contratado pelo responsável, onde ficam o banco de dados, os logins e o atendimento pelo chat (Chatwoot).",
           "Yahoo Finance, Coinbase e Banco Central: informam preços e taxas. Recebem só o código do ativo, nunca quem pediu."
         ]
       },
@@ -297,7 +299,7 @@ export const LEGAL: DocLegal[] = [
         ],
         l: [
           "Vercel, Estados Unidos: hospeda as páginas e as rotas do sistema e registra os pedidos recebidos.",
-          "Contabo, empresa da Alemanha: servidor contratado pelo responsável, onde ficam o banco de dados e os logins.",
+          "Contabo, empresa da Alemanha: servidor contratado pelo responsável, onde ficam o banco de dados, os logins e o atendimento pelo chat (Chatwoot).",
           "Yahoo Finance, Coinbase e Banco Central: informam preços e taxas. Recebem só o código do ativo, nunca quem pediu."
         ]
       },
@@ -324,7 +326,7 @@ export const LEGAL: DocLegal[] = [
         h: "1. Prazos",
         l: [
           "Carteira e conta: enquanto a conta existir. Você apaga os registros pelo painel.",
-          "Mensagens de contato: até serem apagadas pelo responsável ou a pedido."
+          "Mensagens do chat e do contato: até serem apagadas pelo responsável ou a pedido."
         ]
       },
       {
